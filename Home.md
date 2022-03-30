@@ -81,13 +81,7 @@ public class Timer1 : MonoBehaviour
 {
     [SerializeField] public float time = 200;
     [SerializeField] private Text timetxt;
-    // Start is called before the first frame update
-    void Start()
-    {
 
-    }
-
-    // Update is called once per frame
     void Update()
     {
         if (time > 0)
