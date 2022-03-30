@@ -25,7 +25,7 @@ Right : Turn Right
 
 An added feature is that the car will decelerate on its own when up or down arrows are not being pressed.
  
-void FixedUpdate()
+    void FixedUpdate()
     {
 
         if (Input.GetKey(KeyCode.UpArrow))
