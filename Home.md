@@ -23,6 +23,29 @@ Down : Decelerate
 Left : Turn Left
 Right : Turn Right
 
+Collision functions when contact with checkpoint and hole
+   void OnTriggerEnter2D(Collider2D other)
+    {
+        CheckPoint checkPoint = other.gameObject.GetComponent<CheckPoint>();
+
+        if (checkPoint != null)
+        {
+            ChangeColor(Color.green);
+            this.Invoke("ResetColor", 0.1f);
+        }
+
+
+        if (other.gameObject.tag == "Hole")
+        {
+            Debug.Log("Fell in the Hole!");
+            UnityEditor.EditorApplication.isPlaying = false;
+        }
+
+
+    }
+
+
+
 ### Rush Hour game
 
 After successfully parking the car, the Rush Hour game will be triggered. In the script for parking space, we have the function `CreatingNewGame` called when all the wheels are in the parking space. After waiting for 3 seconds (using `invoke`), the MainGame gameobject will be set inactive, while the RushHour gameobject is activated.
