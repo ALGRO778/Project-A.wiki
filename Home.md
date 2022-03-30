@@ -4,6 +4,11 @@ Developers:
 B08501062 and B08202055
 This Parking simulator features 2 games, The parking minigame and the Rush hour minigame. Both must be completed to finish the simulation.
 
+# **1. Introduction**
+You are an average office worker who is late for work and must park your car immediately at a nearby parking lot near your office building.
+In this game or simulation, the player must navigate the car using the control keys and smoothly park at the designated parking spaces which are colored differently.
+
+After the car has been parked, You go down to the office and do your tasks like any other day. A few hours passed and now it is time to clock out. You exit the building to start your car and return home. However, the parking lot is filled with people trying to do the same thing as you are, and the situation becomes hectic as it is now rush hour. The player must make their way through the packed parking lot and which resembles a sliding block puzzle and get out as fast as possible. 
 
 
 
