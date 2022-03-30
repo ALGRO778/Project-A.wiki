@@ -229,6 +229,96 @@ After successfully parking the car, the Rush Hour game will be triggered. In the
         RushHour.SetActive(true);
     }
 
+Now we start to explain the working of Rush Hour game. The gameobject RushHourGame1 & 2 contain a script "RushHourGameScene". When the game starts, the function `MakeGame` is called, and the 8 cars will be added. 
+
+    List<Entity> m_Entities = new List<Entity>();
+
+    int m_SelectedIndex = -1;
+    Entity m_SelectedEntity = null;
+    void MakeGame()
+    {
+        m_Entities.Add(new Entity("Dark Green Car", DarkGreenCar));
+        m_Entities.Add(new Entity("Yellow Car", YellowCar));
+        m_Entities.Add(new Entity("Orange Car", OrangeCar));
+        m_Entities.Add(new Entity("Gray Car", GrayCar));
+        m_Entities.Add(new Entity("Blue Car", BlueCar));
+        m_Entities.Add(new Entity("Pink Car", PinkCar));
+        m_Entities.Add(new Entity("Light Green Car", LightGreenCar));
+        m_Entities.Add(new Entity("Red Car", RedCar));
+    }
+
+After initializing, 3 keys, is used to interact with the game. **N** is for selecting the next car; **UpArrow** is for moving forward; **DownArrow** is for moving backward. (It cannot turn.)
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.N))
+        {
+            SelectNext();
+        }
+        else if (Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            MoveForward(Time.deltaTime);
+        }
+        else if (Input.GetKeyDown(KeyCode.DownArrow))
+        {
+            MoveBackward(Time.deltaTime);
+        }
+    } 
+
+To move the car, we first get the script `RushHourCar` in the target car object.
+
+    RushHourCar rushHourCar = m_GameObject.GetComponent<RushHourCar>();
+
+In `RushHourCar`, we have two public functions `move_forward` and `move_backward` to be accessed. They are similar to the functions in the parking game, while we make some adjestments according to the features of the game. For example, we make moving forward and backward symmetric, i.e., having the same speed, while we let `deceleration` to be defined as the "real" deceleration, i.e., when the acceleration and velocity having opposite signs. `deceleration` is usually set larger than `acceleration`, so that the moving car will not crash too hard on other cars.   
+
+    public void move_forward(float time)
+    {
+        if (m_Velocity >= 0)
+        {
+            m_Velocity = Mathf.Min(maxVelocity,
+                m_Velocity + time * acceleration);
+        }
+        else
+        {
+            m_Velocity += time * deceleration;
+        }
+        m_DeltaMovement = m_Velocity * time;
+        this.transform.Translate(forwardDirection * m_DeltaMovement);
+    }
+
+    public void move_backward(float time)
+    {
+        if (m_Velocity >= 0)
+        {
+            m_Velocity = Mathf.Max(-maxVelocity,
+                m_Velocity - time * acceleration);
+        }
+        else
+        {
+            m_Velocity -= time * deceleration;
+        }
+        m_DeltaMovement = m_Velocity * time;
+        this.transform.Translate(forwardDirection * m_DeltaMovement);
+    }
+
+As in the parking game, we let the car slow down automatically. The float `autoSlowdownRate` is public, so the player can adjust the slow dawn rate according to their preference.
+
+    void FixedUpdate()
+    {
+
+
+        if (m_Velocity != 0)
+        {
+            m_Velocity -= (Mathf.Sign(m_Velocity) * autoSlowdownRate * deceleration);
+            //TriggerVelocityBuffer();
+        }
+
+        m_DeltaMovement = m_Velocity * Time.fixedDeltaTime;
+
+        this.transform.Translate(forwardDirection * m_DeltaMovement);
+
+    }
+
 In the Rush Hour game, there is a barrel at the exit, with a script named "ending". 
 
 ![image](https://user-images.githubusercontent.com/101795156/160886380-b0c4acae-1825-4617-9561-3e77e8cfb09f.png)
