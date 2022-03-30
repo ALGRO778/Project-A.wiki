@@ -16,10 +16,16 @@ After the car has been parked, You go down to the office and do your tasks like 
 
 
 ### Parking game
+### Controls:
+Arrow Keys
+Up : Accelerate
+Down : Decelerate
+Left : Turn Left
+Right : Turn Right
 
 ### Rush Hour game
 
-After successfully parking the car, the Rush Hour game will be triggered. In the script for parking space, we have the function `CreatingNewGame` called when all the wheels are in the parking space. After waiting for 3 seconds (using `invoke`), the MainGame gameobject will be set inactive, while the RushHour gameobject being activated.
+After successfully parking the car, the Rush Hour game will be triggered. In the script for parking space, we have the function `CreatingNewGame` called when all the wheels are in the parking space. After waiting for 3 seconds (using `invoke`), the MainGame gameobject will be set inactive, while the RushHour gameobject is activated.
 
     void Update()
     {
