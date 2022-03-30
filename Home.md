@@ -74,6 +74,33 @@ After the puzzle is solved, the yellow car can escape and hit the barrel. The fu
          }
      }
 
+You must complete both of these games within a set time. If the timer runs out before you can finish parking or leaving, then the game will end.
+public class Timer1 : MonoBehaviour
+{
+    [SerializeField] public float time = 200;
+    [SerializeField] private Text timetxt;
+    // Start is called before the first frame update
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (time > 0)
+        {
+            time -= Time.deltaTime;
+            timetxt.text = time.ToString();
+        }
+        else
+        {
+            Debug.Log("Time's Up!");
+            UnityEditor.EditorApplication.isPlaying = false;
+
+        }
+    }
+}
 
 
 
