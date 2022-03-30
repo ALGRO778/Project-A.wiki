@@ -24,6 +24,7 @@ Left : Turn Left
 Right : Turn Right
 
 Collision functions
+
    void OnCollisionEnter2D(Collision2D collision)
     {
         Stop();
@@ -31,14 +32,18 @@ Collision functions
         coll = coll + 1;
         collText.text = coll.ToString();
     }
+
     void OnCollisionStay2D(Collision2D collision)
     {
         Stop();
     }
+
     void OnCollisionExit2D(Collision2D collision)
     {
         ResetColor();
     }
+
+
    void OnTriggerEnter2D(Collider2D other)
     {
         CheckPoint checkPoint = other.gameObject.GetComponent<CheckPoint>();
@@ -58,7 +63,6 @@ Collision functions
 
 
     }
-
 
 
 ### Rush Hour game
