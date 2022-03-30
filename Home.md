@@ -23,7 +23,22 @@ Down : Decelerate
 Left : Turn Left
 Right : Turn Right
 
-Collision functions when contact with checkpoint and hole
+Collision functions
+   void OnCollisionEnter2D(Collision2D collision)
+    {
+        Stop();
+        ChangeColor(Color.red);
+        coll = coll + 1;
+        collText.text = coll.ToString();
+    }
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        Stop();
+    }
+    void OnCollisionExit2D(Collision2D collision)
+    {
+        ResetColor();
+    }
    void OnTriggerEnter2D(Collider2D other)
     {
         CheckPoint checkPoint = other.gameObject.GetComponent<CheckPoint>();
