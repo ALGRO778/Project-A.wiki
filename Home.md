@@ -140,8 +140,8 @@ A collision count will also keep track of how many times the car has collided. I
 
 UI involves brakes, gas pedal, and the steering wheel. The Brakes and Gas pedal UI will light up when the buttons are pressed, and the steering wheel UI will rotate and change color when it's maximum angle has been reached.
 
-public class Brakes : MonoBehaviour
-{
+ public class Brakes : MonoBehaviour
+ {
     Image m_TargetRenderer;
     // Start is called before the first frame update
     void Start()
@@ -155,7 +155,51 @@ public class Brakes : MonoBehaviour
         if(Input.GetKey(KeyCode.DownArrow))
         { GetComponent<Image>().color = Color.red; }
         else GetComponent<Image>().color = Color.black;
+  }
+
+public class Pedals : MonoBehaviour
+{
+    Image m_TargetRenderer;
+    // Start is called before the first frame update
+    void Start()
+    {
+        
     }
+
+    // Update is called once per frame
+    void Update()
+    {
+     if (Input.GetKey(KeyCode.UpArrow))
+        { GetComponent<Image>().color = Color.white; }
+        else GetComponent<Image>().color = Color.black;
+    }
+}
+
+ void Update()
+    {
+        if (Input.GetKey(KeyCode.LeftArrow))
+        { //trn lft
+            m_FrontWheelAngle = Mathf.Clamp(
+            m_FrontWheelAngle + Time.deltaTime * turnAngularVelocity,
+            -WHEEL_ANGLE_LIMIT, WHEEL_ANGLE_LIMIT);
+
+            UpdateWheels();
+        }
+
+        if (Input.GetKey(KeyCode.RightArrow))
+        { //trn right
+            m_FrontWheelAngle = Mathf.Clamp(
+                m_FrontWheelAngle - Time.deltaTime * turnAngularVelocity,
+                -WHEEL_ANGLE_LIMIT, WHEEL_ANGLE_LIMIT);
+
+            UpdateWheels();
+        }
+
+        if(m_FrontWheelAngle == WHEEL_ANGLE_LIMIT|| m_FrontWheelAngle == -WHEEL_ANGLE_LIMIT)
+         GetComponent<Image>().color = Color.red;
+        else GetComponent<Image>().color = Color.white;
+    }
+
 
 ### Rush Hour game
 
