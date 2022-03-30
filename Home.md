@@ -23,6 +23,33 @@ Down : Decelerate
 Left : Turn Left
 Right : Turn Right
 
+Wheels will rotate when left or right keys are pressed.
+
+    void UpdateWheels()
+    {
+        //Update wheels by m_FrontWheelAngle
+        Vector3 localEulerAngles = new Vector3(0f, 0f, m_FrontWheelAngle);
+        wheelFrontLeft.transform.localEulerAngles = localEulerAngles;
+        wheelFrontRight.transform.localEulerAngles = localEulerAngles;
+       
+    }
+
+Function for changing colors
+
+  void ResetColor()
+  {
+        ChangeColor(Color.white);
+    }
+    void ChangeColor(Color color)
+    {
+        foreach (SpriteRenderer r in m_Renderders)
+        { r.color = color; }
+    }
+
+    void Stop() {
+        m_Velocity = 0;
+   }
+
 An added feature is that the car will decelerate on its own when up or down arrows are not being pressed.
  
     void FixedUpdate()
@@ -69,7 +96,6 @@ An added feature is that the car will decelerate on its own when up or down arro
     }
 
 
-
 Collision functions: Aside from changing its color to red when hitting obstacles, when the car comes into contact with the hole, the game will end.
 A collision count will also keep track of how many times the car has collided. It is part of the UI on the top-left screen.
 
@@ -112,6 +138,24 @@ A collision count will also keep track of how many times the car has collided. I
 
     }
 
+UI involves brakes, gas pedal, and the steering wheel. The Brakes and Gas pedal UI will light up when the buttons are pressed, and the steering wheel UI will rotate and change color when it's maximum angle has been reached.
+
+public class Brakes : MonoBehaviour
+{
+    Image m_TargetRenderer;
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if(Input.GetKey(KeyCode.DownArrow))
+        { GetComponent<Image>().color = Color.red; }
+        else GetComponent<Image>().color = Color.black;
+    }
 
 ### Rush Hour game
 
@@ -188,7 +232,9 @@ You must complete both of these games within a set time. If the timer runs out b
     }
     }
 
-
+# Credits
+Parking Game : B08501062
+Rush Hour Game : B08202055
 
 
 
