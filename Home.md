@@ -25,7 +25,7 @@ Right : Turn Right
 
 Collision functions
 
-   void OnCollisionEnter2D(Collision2D collision)
+    void OnCollisionEnter2D(Collision2D collision)
     {
         Stop();
         ChangeColor(Color.red);
@@ -44,7 +44,7 @@ Collision functions
     }
 
 
-   void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other)
     {
         CheckPoint checkPoint = other.gameObject.GetComponent<CheckPoint>();
 
