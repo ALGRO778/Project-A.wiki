@@ -36,19 +36,21 @@ Wheels will rotate when left or right keys are pressed.
 
 Function for changing colors
 
-  void ResetColor()
-  {
+    void ResetColor()
+    {
         ChangeColor(Color.white);
     }
+
     void ChangeColor(Color color)
     {
         foreach (SpriteRenderer r in m_Renderders)
         { r.color = color; }
     }
 
-    void Stop() {
+    void Stop()
+    {
         m_Velocity = 0;
-   }
+    }
 
 An added feature is that the car will decelerate on its own when up or down arrows are not being pressed.
  
@@ -99,6 +101,7 @@ An added feature is that the car will decelerate on its own when up or down arro
 Collision functions: Aside from changing its color to red when hitting obstacles, when the car comes into contact with the hole, the game will end.
 A collision count will also keep track of how many times the car has collided. It is part of the UI on the top-left screen.
 
+
     void OnCollisionEnter2D(Collision2D collision)
     {
         Stop();
@@ -107,10 +110,12 @@ A collision count will also keep track of how many times the car has collided. I
         collText.text = coll.ToString();
     }
 
+
     void OnCollisionStay2D(Collision2D collision)
     {
         Stop();
     }
+
 
     void OnCollisionExit2D(Collision2D collision)
     {
