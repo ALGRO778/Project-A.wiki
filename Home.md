@@ -23,7 +23,55 @@ Down : Decelerate
 Left : Turn Left
 Right : Turn Right
 
-Collision functions
+An added feature is that the car will decelerate on its own when up or down arrows are not being pressed.
+ 
+void FixedUpdate()
+    {
+
+        if (Input.GetKey(KeyCode.UpArrow))
+        {
+            //Speed up
+            m_Velocity = Mathf.Min(maxVelocity, m_Velocity + Time.deltaTime * acceleration);
+        }
+
+        if (Input.GetKey(KeyCode.DownArrow))
+        {
+            //spd dwn
+            m_Velocity = Mathf.Max(-5, m_Velocity - Time.deltaTime * deceleration);
+        }
+        m_DeltaMovement = m_Velocity * Time.deltaTime;
+
+       if (Input.GetKey(KeyCode.UpArrow) == false && Input.GetKey(KeyCode.DownArrow) == false && m_DeltaMovement >= 0)
+       { m_Velocity = Mathf.Max(0, m_Velocity - Time.deltaTime * natdecel); }
+       else if (Input.GetKey(KeyCode.UpArrow) == false && Input.GetKey(KeyCode.DownArrow) == false && m_DeltaMovement <= 0)
+       { m_Velocity = Mathf.Min(0, m_Velocity + Time.deltaTime * natdecel); }
+
+        this.transform.Rotate(0f, 0f, 1 / carLength * Mathf.Tan(Mathf.Deg2Rad * m_FrontWheelAngle) * m_DeltaMovement * Mathf.Rad2Deg);
+        this.transform.Translate(Vector3.right * m_DeltaMovement);
+
+        if (Input.GetKey(KeyCode.LeftArrow))
+        { //trn lft
+            m_FrontWheelAngle = Mathf.Clamp(
+            m_FrontWheelAngle + Time.deltaTime * turnAngularVelocity,
+            -WHEEL_ANGLE_LIMIT, WHEEL_ANGLE_LIMIT);
+
+            UpdateWheels();
+        }
+
+        if (Input.GetKey(KeyCode.RightArrow))
+        { //trn right
+            m_FrontWheelAngle = Mathf.Clamp(
+                m_FrontWheelAngle - Time.deltaTime * turnAngularVelocity,
+                -WHEEL_ANGLE_LIMIT, WHEEL_ANGLE_LIMIT);
+
+            UpdateWheels();
+        }
+    }
+
+
+
+Collision functions: Aside from changing its color to red when hitting obstacles, when the car comes into contact with the hole, the game will end.
+A collision count will also keep track of how many times the car has collided. It is part of the UI on the top-left screen.
 
     void OnCollisionEnter2D(Collision2D collision)
     {
