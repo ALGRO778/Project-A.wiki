@@ -51,7 +51,28 @@ After successfully parking the car, the Rush Hour game will be triggered. In the
         RushHour.SetActive(true);
     }
 
+In the Rush Hour game, there is a barrel at the exit, with a script named "ending". 
 
+![image](https://user-images.githubusercontent.com/101795156/160886380-b0c4acae-1825-4617-9561-3e77e8cfb09f.png)
+
+After the puzzle is solved, the yellow car can escape and hit the barrel. The function `EndingRushGame` is then called, and we can go back to the parking game.
+
+     public class ending : MonoBehaviour
+     {
+         public GameObject MainGame;
+         public GameObject RushHour;
+
+         private void OnTriggerEnter2D(Collider2D other)
+         {
+             EndingRushGame();
+         }
+
+         void EndingRushGame()
+         {
+             MainGame.SetActive(true);
+             RushHour.SetActive(false);
+         }
+     }
 
 
 
