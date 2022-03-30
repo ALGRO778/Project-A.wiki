@@ -247,7 +247,7 @@ Now we start to explain the working of Rush Hour game. The gameobject RushHourGa
         m_Entities.Add(new Entity("Red Car", RedCar));
     }
 
-After initializing, 3 keys, is used to interact with the game. **N** is for selecting the next car; **UpArrow** is for moving forward; **DownArrow** is for moving backward. (It cannot turn.)
+After initializing, 3 keys is used to interact with the game. **N** is for selecting the next car; **UpArrow** is for moving forward; **DownArrow** is for moving backward. (It cannot turn.)
 
     void Update()
     {
