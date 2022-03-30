@@ -145,8 +145,8 @@ A collision count will also keep track of how many times the car has collided. I
 
 UI involves brakes, gas pedal, and the steering wheel. The Brakes and Gas pedal UI will light up when the buttons are pressed, and the steering wheel UI will rotate and change color when it's maximum angle has been reached.
 
- public class Brakes : MonoBehaviour
- {
+    public class Brakes : MonoBehaviour
+    {
     Image m_TargetRenderer;
     // Start is called before the first frame update
     void Start()
@@ -160,10 +160,10 @@ UI involves brakes, gas pedal, and the steering wheel. The Brakes and Gas pedal 
         if(Input.GetKey(KeyCode.DownArrow))
         { GetComponent<Image>().color = Color.red; }
         else GetComponent<Image>().color = Color.black;
- }
+    }
 
- public class Pedals : MonoBehaviour
- {
+    public class Pedals : MonoBehaviour
+    {
     Image m_TargetRenderer;
     // Start is called before the first frame update
     void Start()
@@ -178,7 +178,7 @@ UI involves brakes, gas pedal, and the steering wheel. The Brakes and Gas pedal 
         { GetComponent<Image>().color = Color.white; }
         else GetComponent<Image>().color = Color.black;
     }
- }
+    }
 
    void Update()
    {
