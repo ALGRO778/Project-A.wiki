@@ -155,10 +155,10 @@ UI involves brakes, gas pedal, and the steering wheel. The Brakes and Gas pedal 
         if(Input.GetKey(KeyCode.DownArrow))
         { GetComponent<Image>().color = Color.red; }
         else GetComponent<Image>().color = Color.black;
-  }
+ }
 
-public class Pedals : MonoBehaviour
-{
+ public class Pedals : MonoBehaviour
+ {
     Image m_TargetRenderer;
     // Start is called before the first frame update
     void Start()
@@ -173,10 +173,10 @@ public class Pedals : MonoBehaviour
         { GetComponent<Image>().color = Color.white; }
         else GetComponent<Image>().color = Color.black;
     }
-}
+ }
 
- void Update()
-    {
+   void Update()
+   {
         if (Input.GetKey(KeyCode.LeftArrow))
         { //trn lft
             m_FrontWheelAngle = Mathf.Clamp(
@@ -198,7 +198,7 @@ public class Pedals : MonoBehaviour
         if(m_FrontWheelAngle == WHEEL_ANGLE_LIMIT|| m_FrontWheelAngle == -WHEEL_ANGLE_LIMIT)
          GetComponent<Image>().color = Color.red;
         else GetComponent<Image>().color = Color.white;
-    }
+   }
 
 
 ### Rush Hour game
