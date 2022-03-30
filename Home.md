@@ -142,6 +142,7 @@ A collision count will also keep track of how many times the car has collided. I
 
 
     }
+<img width="330" alt="Point" src="https://user-images.githubusercontent.com/102281396/160902727-c03f664e-2321-434c-9f83-3e646295edd6.PNG">
 
 UI involves brakes, gas pedal, and the steering wheel. The Brakes and Gas pedal UI will light up when the buttons are pressed, and the steering wheel UI will rotate and change color when it's maximum angle has been reached.
 
@@ -180,8 +181,10 @@ UI involves brakes, gas pedal, and the steering wheel. The Brakes and Gas pedal 
     }
     }
 
-   void Update()
-   {
+Steerwheel:
+
+        void Update()
+        {
         if (Input.GetKey(KeyCode.LeftArrow))
         { //trn lft
             m_FrontWheelAngle = Mathf.Clamp(
@@ -203,12 +206,50 @@ UI involves brakes, gas pedal, and the steering wheel. The Brakes and Gas pedal 
         if(m_FrontWheelAngle == WHEEL_ANGLE_LIMIT|| m_FrontWheelAngle == -WHEEL_ANGLE_LIMIT)
          GetComponent<Image>().color = Color.red;
         else GetComponent<Image>().color = Color.white;
-   }
-
+        }
 
 ### Rush Hour game
-
+<img width="330" alt="Point" src="https://user-images.githubusercontent.com/102281396/160902727-c03f664e-2321-434c-9f83-3e646295edd6.PNG">
 After successfully parking the car, the Rush Hour game will be triggered. In the script for parking space, we have the function `CreatingNewGame` called when all the wheels are in the parking space. After waiting for 3 seconds (using `invoke`), the MainGame gameobject will be set inactive, while the RushHour gameobject is activated.
+    void Start()
+    {
+        //m_TargetRenderer = targetObject.GetComponent<SpriteRenderer[]>();
+        m_TargetRenderer = this.GetComponent<SpriteRenderer>();
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        
+
+        if (collision.gameObject.tag == "PSW")
+        { SW = true; }
+       
+        if (collision.gameObject.tag == "PSE")
+        { SE = true; }
+       
+        if (collision.gameObject.tag == "PNE")
+        { NE = true; }
+     
+        if (collision.gameObject.tag == "PNW")
+        { NW = true; }
+
+    }
+ 
+
+    private void OnTriggerExit2D(Collider2D  other)
+    {
+       if (other.gameObject.tag =="PSW")
+         SW = false; 
+       
+        if (other.gameObject.tag == "PSE")
+         SE = false; 
+        
+        if (other.gameObject.tag == "PNE")
+        NE = false; 
+        
+        if (other.gameObject.tag == "PNW")
+        NW = false; 
+
+    }
 
     void Update()
     {
