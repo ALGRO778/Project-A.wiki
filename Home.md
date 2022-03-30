@@ -18,10 +18,10 @@ After the car has been parked, You go down to the office and do your tasks like 
 ### Parking game
 ### Controls:
 Arrow Keys
-Up : Accelerate
-Down : Decelerate
-Left : Turn Left
-Right : Turn Right
+* Up : Accelerate
+* Down : Decelerate
+* Left : Turn Left
+* Right : Turn Right
 
 Wheels will rotate when left or right keys are pressed.
 
@@ -33,6 +33,9 @@ Wheels will rotate when left or right keys are pressed.
         wheelFrontRight.transform.localEulerAngles = localEulerAngles;
        
     }
+
+
+<img width="235" alt="cam" src="https://user-images.githubusercontent.com/102281396/160906699-4ef98cec-b517-4bbd-bf25-2d228308a3c9.PNG">
 
 The tracing camera can now rotate and fixes its orientation according to the front of the car. This makes it easier to see where it is going especially during parking. This can be toggled on and off as it depends on personal preference.
 
@@ -458,8 +461,9 @@ You must complete both of these games within a set time. If the timer runs out b
     }
 
 # Credits
-Parking Game : B08501062
-Rush Hour Game : B08202055
+* Parking Game : B08501062
+* Rush Hour Game : B08202055
 
+We hope you enjoy playing our game!
 
 
