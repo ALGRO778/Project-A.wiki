@@ -12,7 +12,7 @@ In this game or simulation, the player must navigate the car using the control k
 
 After the car has been parked, You go down to the office and do your tasks like any other day. A few hours passed and now it is time to clock out. You exit the building to start your car and return home. However, the parking lot is filled with people trying to do the same thing as you are, and the situation becomes hectic as it is now rush hour. The player must make their way through the packed parking lot and which resembles a sliding block puzzle and get out as fast as possible. 
 
-## Code Functions  
+## 2. Code Functions  
 
 
 ### Parking game
