@@ -97,6 +97,8 @@ An added feature is that the car will decelerate on its own when up or down arro
         }
     }
 
+<img width="212" alt="Hole" src="https://user-images.githubusercontent.com/102281396/160903998-f35ec3c6-dfd2-4a1c-b5ee-77b34b290ac7.PNG">
+<img width="168" alt="Capture" src="https://user-images.githubusercontent.com/102281396/160904299-a2a4ea79-db81-4c74-83ed-8917c0254336.PNG">
 
 Collision functions: Aside from changing its color to red when hitting obstacles, when the car comes into contact with the hole, the game will end.
 A collision count will also keep track of how many times the car has collided. It is part of the UI on the top-left screen.
@@ -142,7 +144,9 @@ A collision count will also keep track of how many times the car has collided. I
 
 
     }
-<img width="330" alt="Point" src="https://user-images.githubusercontent.com/102281396/160902727-c03f664e-2321-434c-9f83-3e646295edd6.PNG">
+
+<img width="384" alt="UI" src="https://user-images.githubusercontent.com/102281396/160903904-49111764-3f76-447f-9560-898a8ce551ca.PNG">
+
 
 UI involves brakes, gas pedal, and the steering wheel. The Brakes and Gas pedal UI will light up when the buttons are pressed, and the steering wheel UI will rotate and change color when it's maximum angle has been reached.
 
@@ -210,6 +214,8 @@ Steerwheel:
 
 ### Rush Hour game
 <img width="330" alt="Point" src="https://user-images.githubusercontent.com/102281396/160902727-c03f664e-2321-434c-9f83-3e646295edd6.PNG">
+
+
 After successfully parking the car, the Rush Hour game will be triggered. In the script for parking space, we have the function `CreatingNewGame` called when all the wheels are in the parking space. After waiting for 3 seconds (using `invoke`), the MainGame gameobject will be set inactive, while the RushHour gameobject is activated.
     void Start()
     {
