@@ -417,12 +417,13 @@ In the Rush Hour game, there is a barrel at the exit, with a script named "endin
 
 ![image](https://user-images.githubusercontent.com/101795156/160886380-b0c4acae-1825-4617-9561-3e77e8cfb09f.png)
 
-After the puzzle is solved, the yellow car can escape and hit the barrel. The function `EndingRushGame` is then called, and we can go back to the parking game.
+After the puzzle is solved, the yellow car can escape and hit the barrel. The function `EndingRushGame` is then called, and we can go back to the parking game. When both Rush Hour games are finished, the whole game is completed.
 
      public class ending : MonoBehaviour
      {
          public GameObject MainGame;
          public GameObject RushHour;
+         public GameObject AnotherRushHour;
 
          private void OnTriggerEnter2D(Collider2D other)
          {
@@ -431,8 +432,15 @@ After the puzzle is solved, the yellow car can escape and hit the barrel. The fu
 
          void EndingRushGame()
          {
+         if (AnotherRushHour == null)
+         {
+             Debug.Log("You've completed the game. Congratulations!!");
+             UnityEditor.EditorApplication.isPlaying = false;
+         }
+         else
+         {
+             GameObject.Destroy(RushHour.gameObject);
              MainGame.SetActive(true);
-             RushHour.SetActive(false);
          }
      }
 
